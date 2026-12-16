@@ -2,29 +2,42 @@
 
 # Sofa Fluff Denial: Pairwise Image Judge
 
-> The cushion exploded. The golden retriever saw nothing. The sign says so.
+A golden retriever sits proudly in the middle of a living room whose
+teal sofa has plainly exploded: cushions torn open, stuffing on the
+rug, the lamp, the picture frame and the dog itself — fluff on its
+head, fluff in its mouth, chin up, eyes slid sideways in perfect
+innocence. A small sign planted in the wreckage delivers the defence:
+"I SAW NOTHING."
 
 ## About this entry
 
-A golden retriever sits proudly in the middle of a living room that a
-sofa cushion has clearly just detonated in: fluff on its head, fluff in
-its mouth, a torn cushion cover at its feet, stuffing on the sofa, the
-lamp, the picture frames and the coffee table. The dog's chin is up,
-its eyes slide sideways, and a small sign propped in the fluff pile
-delivers the defence: "I SAW NOTHING."
+The picture is an original editorial-cartoon scene drawn for this
+bounty: one proud, family-friendly retriever amid exploded sofa
+cushion fluff, pretending it never touched the cushion. The comedy is
+in the contrast — total destruction everywhere, total composure in
+the middle of it — and the sign gives the denial a punchline a judge
+can read at thumbnail size.
 
 ## How it works
 
-`main.py` embeds the finished 1024x1024 PNG as base85 text, so the
-program needs only the Python standard library at grading time. It
-checks the PNG signature, dimensions and the 1 MiB cap, writes
-`entry.png` to `MAKEFUN_OUTPUT_DIR` (default `/output`), then reads the
-file back and fails loudly if what is on disk differs.
+The artwork ships as `sofa.png` (1024x1024, under the 1 MiB gate).
+`main.ts` validates it before writing anything — PNG signature, exact
+1024x1024 dimensions, size cap, and the IEND trailer so a truncated
+file cannot slip through — then copies it to `entry.png` in the
+directory named by `MAKEFUN_OUTPUT_DIR`, defaulting to `/output`, and
+reads the result back to confirm it is byte-identical. Node standard
+library only; nothing to install.
 
 ## Run
 
 ```sh
-python3 main.py
+node main.ts
+```
+
+To choose where `entry.png` lands:
+
+```sh
+MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
 ```
 
 ## License
